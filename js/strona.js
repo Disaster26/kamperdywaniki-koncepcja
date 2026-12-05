@@ -18,7 +18,7 @@ document.querySelectorAll('form.form,form.konf').forEach(function(fm){fm.addEven
 var fl=document.querySelector('.filtr');
 if(fl){var bt=fl.querySelectorAll('button'),ws=document.querySelectorAll('#wpisy .wpis');
 function ustaw(k){if(!fl.querySelector('[data-f="'+k+'"]'))k='wszystkie';bt.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.f===k)});
-ws.forEach(function(w){w.hidden=!(k==='wszystkie'||w.dataset.kat.split(' ').indexOf(k)>-1)})}
+ws.forEach(function(w){w.hidden=!(k==='wszystkie'||w.dataset.kat.split(' ').indexOf(k)>-1)});var ab=fl.querySelector('[data-f="'+k+'"]');fl.scrollLeft=ab.offsetLeft-fl.offsetLeft-20}
 bt.forEach(function(x){x.addEventListener('click',function(){ustaw(x.dataset.f);history.replaceState(null,'',x.dataset.f==='wszystkie'?location.pathname:'#'+x.dataset.f)})});
 var h=location.hash.slice(1);if(h&&h!=='lista'){ustaw(h);var l=document.getElementById('lista');if(l)setTimeout(function(){l.scrollIntoView()},50)}}
 var kf=document.getElementById('konf');
